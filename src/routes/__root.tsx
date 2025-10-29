@@ -11,7 +11,6 @@ import NotFound from '@/components/not-found';
 import { DefaultCatchBoundary } from '@/components/error';
 // @ts-ignore
 import appCss from '../globals.css?url';
-import { extractSubdomain } from '@/lib/domain';
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
@@ -38,12 +37,6 @@ export const Route = createRootRouteWithContext<{
       { rel: 'icon', href: '/favicon.ico' },
     ],
   }),
-  beforeLoad: async () => {
-    const subdomain = await extractSubdomain();
-    return {
-      subdomain,
-    };
-  },
   errorComponent: (props) => {
     return (
       <RootDocument>

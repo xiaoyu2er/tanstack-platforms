@@ -2,8 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import { rootDomain } from '@/lib/utils';
 
-export const extractSubdomain = createServerFn().handler(() => {
-  const request = getRequest();
+export const getSubDomain = (request: Request) => {
   const url = request.url;
   const host = request.headers.get('host') || '';
   const hostname = host.split(':')[0];
@@ -40,4 +39,9 @@ export const extractSubdomain = createServerFn().handler(() => {
     hostname.endsWith(`.${rootDomainFormatted}`);
 
   return isSubdomain ? hostname.replace(`.${rootDomainFormatted}`, '') : null;
+}
+
+export const extractSubdomain = createServerFn().handler(() => {
+  const request = getRequest();
+  return getSubDomain(request);
 });

@@ -16,7 +16,7 @@ import {
 import { rootDomain } from '@/lib/utils';
 import { createSubdomainAction } from '@/lib/actions';
 import { Smile } from 'lucide-react';
-import { useActionState, useState } from 'react';
+import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 
 function SubdomainInput({ defaultValue }: { defaultValue?: string }) {
