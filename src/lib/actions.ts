@@ -4,11 +4,8 @@ import { redis } from '@/lib/redis';
 import { isValidIcon } from '@/lib/subdomains';
 import { rootDomain, protocol } from '@/lib/utils';
 
-export const createSubdomainAction = createServerFn()
-  .inputValidator((input: unknown) => {
-    if (!(input instanceof FormData)) {
-      throw new Error('Invalid form data');
-    }
+export const createSubdomainAction = createServerFn({method: 'POST'})
+  .inputValidator((input: FormData) => {
     if (!input.has('subdomain') || !input.has('icon')) {
       throw new Error('Subdomain and icon are required');
     }

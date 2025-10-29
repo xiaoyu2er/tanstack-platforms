@@ -1,6 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { HomePage } from '@/components/home-page';
-import { SubdomainPage } from '@/components/subdomain-page';
 import { getSubdomainData } from '@/lib/subdomains';
 import { rootDomain } from '@/lib/utils';
 
@@ -40,11 +39,6 @@ export const Route = createFileRoute('/')({
   component: IndexPage,
 });
 
-function IndexPage() {
-  const { subdomain, subdomainData } = Route.useLoaderData();
-  if (subdomain && subdomainData) {
-    return <SubdomainPage subdomainData={subdomainData} />;
-  } else {
+function IndexPage() {  
     return <HomePage />;
-  }
 }
