@@ -5,19 +5,19 @@ import { isValidIcon } from '@/lib/subdomains';
 import { rootDomain, protocol } from '@/lib/utils';
 
 export const createSubdomainAction = createServerFn()
-  .validator((formData: FormData) => {
-    if (!(formData instanceof FormData)) {
+  .inputValidator((input: unknown) => {
+    if (!(input instanceof FormData)) {
       throw new Error('Invalid form data');
     }
-    if (!formData.has('subdomain') || !formData.has('icon')) {
+    if (!input.has('subdomain') || !input.has('icon')) {
       throw new Error('Subdomain and icon are required');
     }
     return {
-      subdomain: formData.get('subdomain')?.toString() || '',
-      icon: formData.get('icon')?.toString() || '',
+      subdomain: input.get('subdomain')?.toString() || '',
+      icon: input.get('icon')?.toString() || '',
     };
   })
-  .handler(async function ({ data: { subdomain, icon } }) {
+  .handler(async ({ data: { subdomain, icon } }) => {
     if (!subdomain || !icon) {
       return { success: false, error: 'Subdomain and icon are required' };
     }
@@ -40,8 +40,7 @@ export const createSubdomainAction = createServerFn()
         subdomain,
         icon,
         success: false,
-        error:
-          'Subdomain can only have lowercase letters, numbers, and hyphens. Please try again.',
+        error: 'Subdomain can only have lowercase letters, numbers, and hyphens. Please try again.',
       };
     }
 
@@ -69,22 +68,22 @@ export const createSubdomainAction = createServerFn()
   });
 
 export const deleteSubdomainAction = createServerFn()
-  .validator((formData: FormData) => {
-    if (!(formData instanceof FormData)) {
+  .inputValidator((input: unknown) => {
+    if (!(input instanceof FormData)) {
       throw new Error('Invalid form data');
     }
-    if (!formData.has('subdomain')) {
+    if (!input.has('subdomain')) {
       throw new Error('Subdomain is required');
     }
 
     return {
-      subdomain: formData.get('subdomain')?.toString() || '',
+      subdomain: input.get('subdomain')?.toString() || '',
     };
   })
   .handler(async ({ data: { subdomain } }) => {
     try {
       await redis.del(`subdomain:${subdomain}`);
-    } catch (e) {
+    } catch (_e) {
       return {
         success: false,
         error: 'Failed to delete subdomain. Please try again later.',

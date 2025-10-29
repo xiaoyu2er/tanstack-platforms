@@ -34,7 +34,7 @@ export type SubdomainData = {
 };
 
 export const getSubdomainData = createServerFn()
-  .validator((subdomain: string) => subdomain)
+  .inputValidator((subdomain: string) => subdomain)
   .handler(async ({ data: subdomain }) => {
     const sanitizedSubdomain = subdomain
       .toLowerCase()
@@ -50,7 +50,7 @@ export const getSubdomainData = createServerFn()
     };
   });
 
-export const getAllSubdomains = createServerFn().handler(async function () {
+export const getAllSubdomains = createServerFn().handler(async () => {
   console.log('Fetching all subdomains from Redis');
   const keys = await redis.keys('subdomain:*');
 

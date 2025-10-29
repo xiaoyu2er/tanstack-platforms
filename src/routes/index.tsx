@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, notFound } from '@tanstack/react-router';
 import { HomePage } from '@/components/home-page';
 import { SubdomainPage } from '@/components/subdomain-page';
 import { getSubdomainData } from '@/lib/subdomains';

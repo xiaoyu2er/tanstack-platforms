@@ -1,9 +1,9 @@
 import { createServerFn } from '@tanstack/react-start';
-import { getWebRequest } from '@tanstack/react-start/server';
+import { getRequest } from '@tanstack/react-start/server';
 import { rootDomain } from '@/lib/utils';
 
-export const extractSubdomain = createServerFn().handler(function () {
-  const request = getWebRequest();
+export const extractSubdomain = createServerFn().handler(() => {
+  const request = getRequest();
   const url = request.url;
   const host = request.headers.get('host') || '';
   const hostname = host.split(':')[0];
@@ -12,7 +12,7 @@ export const extractSubdomain = createServerFn().handler(function () {
   if (url.includes('localhost') || url.includes('127.0.0.1')) {
     // Try to extract subdomain from the full URL
     const fullUrlMatch = url.match(/http:\/\/([^.]+)\.localhost/);
-    if (fullUrlMatch && fullUrlMatch[1]) {
+    if (fullUrlMatch?.[1]) {
       return fullUrlMatch[1];
     }
 
